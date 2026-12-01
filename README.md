@@ -1,21 +1,20 @@
-# WattWorth 安装目录
+# WattWorth HA 安装目录
 
-此公开目录只包含应用名称、版本、支持的架构和私有镜像地址，不含应用源码、网页、HA 实体设置或访问令牌。
+应用源码和镜像已公开，安装与更新无需 GitHub 令牌或容器仓库凭据。
 
-应用源码和镜像保持私有。镜像地址：`ghcr.io/jiangte2000/wattworth-dashboard`。
+## 安装
 
-## 首次接入
+1. HA：设置 → 应用 → 安装应用 → 右上角菜单 → 仓库。
+2. 添加 https://github.com/jiangte2000/wattworth-ha-index 。
+3. 找到 WattWorth 热水管理并安装。当前版本 0.1.1，支持 amd64、aarch64。
+4. 保留原来的本地 WattWorth 应用，先备份 HA。并行安装后核对原有实体、费率、温度传感器、暂停时段和温控状态，再切换侧边栏入口。
+5. 在仓库版应用页按需开启自动更新。每台独立 HA 都需首次接入；同一台 HA 的各客户端共用应用版本。
 
-1. 在 GitHub 生成有有效期的 Personal access token (classic)，只勾选 read:packages，账号必须有该私有镜像的下载权限。不要勾选 repo、write:packages 或 delete:packages。不要将令牌发到聊天、提交到仓库或写进仓库 URL。
-2. HA 设置 → 应用 → 应用商店 → 右上角菜单 → 容器仓库凭据（Registry credentials）。服务器填 ghcr.io，用户名填授权的 GitHub 账号，密码填只读令牌。
-3. 在同一菜单的“仓库”添加 https://github.com/jiangte2000/wattworth-ha-index 。
-4. 保留现有本地 WattWorth 应用，先备份 HA。并行安装仓库版 WattWorth 热水管理，核对原有温度传感器、继电器、费率和温控设置后，再选择新侧边栏入口。
-5. 每台独立 HA 都需要配置下载凭据。令牌过期或撤销后需要更新凭据。
+此应用需要已经安装的 WattWorth HA 后台和实体；不安装或重置原有后台与运行配置。不同来源的应用安装 ID 和 Ingress 入口会变化，不要先卸载旧应用。
 
-当前应用继续依赖各台 HA 已安装的 WattWorth 后台和实体；它不为全新 HA 安装后端。不要卸载或重置现有自定义集成。
+源码：https://github.com/jiangte2000/wattworth-ha-app
+镜像：ghcr.io/jiangte2000/wattworth-dashboard
 
-## 后续更新
+## 后续发布
 
-先在私有源码仓库完成测试，再运行 Publish private WattWorth image。镜像发布成功后，把这里的 config.json 版本改成对应镜像标签。HA 检查到新版本后可以手动更新，或在该应用上开启自动更新。
-
-GitHub 提交不会立即强制所有设备更新；HA 需要检查更新并成功下载镜像。应用更新不应写入 HA 的实体与运行设置。应用源码与持久化存储键必须保持兼容。
+先构建并发布对应标签的镜像，成功后再更新本目录的 config.json 版本。仅提交源码不会立即让所有设备更新；HA 需要检查更新并下载新版本。本目录仅包含版本和镜像位置，不包含各台 HA 的实际设置。
